@@ -1,0 +1,32 @@
+[project]
+name = "spectre-audit"
+version = "2.0.0"
+description = "Desktop audit intelligence platform for cash-processing operations, discrepancy tracking, and report automation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "PySide6>=6.6",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "xlrd>=2.0",
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "W6"]
+ignore = ["E402", "F401", "B008", "B023", "B028", "B905"]
